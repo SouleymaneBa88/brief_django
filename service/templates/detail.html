@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% block extrat_css %}
+<link rel="stylesheet" href="{% static 'css/detail.css' %}">
+{% endblock  %}
+{% block title %}
+profil - traiteur
+{% endblock %}
+
+{% block content %}
+<main>
+        <section class="left">
+            <div class="propos">
+                <h2>A propos</h2>
+                <p>{{traiteur.nomComplet}}</p>
+                <span></span>
+            </div>
+            <div class="special">
+                <h2>Specialites</h2>
+                <ul>
+                    <li>{{traiteur.specialite}}</li>
+                </ul>
+            </div>
+
+            <div class="service">
+                <h2>Services proposes</h2>
+                <section>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i>{{traiteur.description}}</li>
+                    {% comment %} <li><i class="fa-solid fa-check"></i>Cocktails</li> {% endcomment %}
+                </ul>
+{% comment %}                 
+                <ul>
+                    <li><i class="fa-solid fa-check"></i>Anniversaire</li>
+                    <li><i class="fa-solid fa-check"></i>cuisine sur mesure</li>
+                </ul> {% endcomment %}
+                </section>
+            </div>
+        </section>
+        <section class="rigth">
+            <div class="contact">
+                <h2>Contact</h2>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i>{{traiteur.adress}}</li>
+                    <li><i class="fa-solid fa-phone"></i> {{traiteur.telephone}}</li>
+                    <li><i class="fa-solid fa-envelope"></i> {{traiteur.email}}</li>
+                </ul>
+            </div>
+            <div class="experience">
+                <h2>Experience</h2>
+                <p><i class="fa-solid fa-calendar"></i> {{traiteur.datedecreation}}</p>
+            </div>
+            
+            <div class="btn-contact">
+                <button><i class="fa-solid fa-phone"></i>  Contacter</button>
+            </div>
+        </section>
+    </main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% comment %} {% extends 'base.html' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<h2>Inscription</h2>
+<form method="post" action= "{% url 'signup' %}">
+  {% csrf_token %}
+  {{form.nom.label}} <br>
+  {{form.nom}} <br>
+  {{form.email.label}} <br>
+  {{form.email}} <br>
+  {{form.password.label}} <br>
+  {{form.password}}
+  <button type="submit">S'inscrire</button>
+</form>
+{% endblock %} {% endcomment %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Traiteurs{% endblock %}
+
+{% block extrat_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+<!-- section 1 (EN DEHORS DE LA BOUCLE) -->
+<section class="banner">
+    <span class="text-banner">
+        <h1>Nos Traiteurs</h1>
+        <p>Découvrez nos Traiteurs professionnels pour vos événements</p>
+    </span>
+</section>
+
+<!-- section 2 -->
+<section class="menu">
+
+    <!-- FILTRES -->
+    <div class="trie">
+        <h2>Filtres</h2>
+
+        <article>
+            <label>Specialite</label>
+            <select>
+                <option>Toutes les Specialites</option>
+            </select>
+        </article>
+
+        <article>
+            <label>Statut</label>
+            <select>
+                <option>Tous les traiteurs</option>
+            </select>
+        </article>
+    </div>
+
+    {% if liste %}
+        {% for traiteur in liste %}
+
+        <div class="sld mx-5 pb-5 w-50">
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="row align-items-center">
+
+                        
+                        <div class="col-md-4">
+                            <img src="{% static 'traiteur.image' %}" class="img-fluid rounded">
+                        </div>
+
+                        <div class="col-md-8">
+                            <p>{{ traiteur.datedecreation }}</p>
+                            <h5>{{ traiteur.nomComplet }}</h5>
+                            <p>{{ traiteur.specialite }}</p>
+                            <p>{{ traiteur.telephone }}</p>
+
+                            <div class="text-end">
+                                <a href="{% url 'detail_traiteur' traiteur.id %}" class="btn btn-primary">
+                                    Voir profil
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+    {% else %}
+        <p>Aucun traiteur disponible</p>
+    {% endif %}
+
+</section>
+
+<!-- section 3 -->
+<section class="rejoin">
+    <article class="text-rejoin">
+        <h2>Vous êtes traiteur ?</h2>
+        <p>Rejoignez notre réseau</p>
+
+        <form action="form.html" method="get">
+            <button type="submit"><a href="{% url 'signup_traiteur' %}">Devenir Traiteur</a></button>
+        </form>
+    </article>
+</section>
+
+{% endblock %}

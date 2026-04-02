@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extrat_css %}{% endblock  %}
+    <title>{% block title %}{% endblock  %}</title>
+</head>
+<body>
+     <header class="header">
+        <div class="logo-header">
+            <img src="{% static 'images/logo.png' %}" alt="image du logo-header" >
+        </div>
+        <div class="menu-nav">
+        <input type="checkbox"  id="menu-nav">
+        <label for="menu-nav"><i class="fa-solid fa-list"></i></label>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="">Restaurants</a></li>
+                <li><a href="">Cours de Cuisine</a></li>
+                <li><a href="{% url 'traiteur' %}">Traiteurs</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="button-header">
+
+        {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}    
+                <button type="submit" class="btn btn-danger">Déconnexion</button>
+            </form>
+        {% else %}
+            <button class="Connexion"><a href="{% url 'login' %}">Connexion</a></button>
+
+
+        {% endif %}
+        </div>
+    </header>
+    <main>
+        {% block content %}
+
+        {% endblock  %}
+    </main>
+        <!-- footer -->
+       <footer class="footer">
+    <div class="table">
+        <div class="table-col">
+            <pre>
+                <span>A propos</span>
+
+                Qui sommes-nous
+
+                contact
+
+                Mentions legales
+
+                Politique de confidentialite
+
+            </pre>
+            <pre>
+                <span>Services</span>
+
+                Traiteurs
+
+                Restaurants
+
+                Cours
+            </pre>
+            <pre>
+                <span>Espace Pro</span>
+
+                Devenir partenaire
+
+                Connexion
+
+                FAQ professionnels
+            </pre>
+            <pre>
+                <span>Contact</span>
+
+                Star Buffet
+                Dakar, senegal
+
+                Tel:+221 77 000 00 00
+                Email:contact@Starbuff.com
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-instagram"></i>
+            </pre>
+        </div>
+        <hr>
+        <p>© 2025 star Buffet. Tous droits reserves.</p>
+    </div>
+ </footer>
+</body>
+</html>

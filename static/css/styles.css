@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Emblema+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+body{
+    background-color: #FFF3E0;
+    
+}
+header{
+    display: flex;
+    justify-content:space-around ;
+    padding: 10px;
+    background-color: #FFFFFF;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 2;
+    transform: rotateY('90deg');
+}
+header .logo-header img{
+    width: 20%;
+}
+header nav ul{
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    padding-top: 30px;
+}
+header nav ul li a{
+    text-decoration: none;
+    color: rgb(73, 71, 71);
+    font-size: 15px;
+    font-weight: bold;
+}
+header nav ul li a:hover{
+    text-decoration-line: underline;
+    text-decoration-color:#E65100;
+    color: #E65100;
+    font-weight: bold;
+    font-size: 18px;
+}
+header .button-header{
+    display: flex;
+    padding-top: 19px;
+    gap: 5px;
+}
+header .button-header button{
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: black;
+    border: 0;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 6%;
+    transition: 0.5s;
+    /* margin-right: 65px; */
+}
+header .button-header .Inscription{
+    background-color: #E65100;
+    color: #fff;
+}
+header .button-header .Inscription:hover{
+    background-color: #fff;
+    color: #E65100;
+    transform: rotate(5deg);
+}
+header .button-header .Connexion:hover{
+    background-color: #E65100;
+    transform: rotate(5deg);
+    color: #fff;
+}
+header .button-header .Deconnection:hover{
+    background-color: #E65100;
+    transform: rotate(5deg);
+    color: #fff;
+}
+header .menu-nav{
+        display: none;
+    }
+/* footer */
+footer{
+    background-color: rgb(8, 8, 36);
+    color: whitesmoke;
+}
+footer .table{
+    margin: 0 auto;
+    padding: 20px;
+}
+footer .table .table-col{
+    display: flex;
+    justify-content: space-between;
+}
+footer .table .table-col pre span{
+    font-weight: bold;
+}
+footer hr{
+    width: 95%;
+    margin: 0 auto;
+}
+footer .table  p{
+    text-align: center;
+}
+/* .mch{
+    display: none;
+} */
+/* responsives */
+@media screen and (max-width: 500px) {
+    body{
+        font-size: 1em;
+    }
+    .container{
+        display: grid;
+          grid-template-areas: "header"
+                                "main"
+                                "footer";
+        position: sticky;
+        top: 0;
+        overflow: hidden;
+    }
+  .header{
+        grid-area: header;
+        width: 100%;
+        padding: 5px;
+        color: #3A1403;
+        position: fixed;
+        z-index: 1;
+        display: flex;
+    }
+    .header.logo-header{
+        max-width: 100%;
+    }
+    .header nav{
+        display: none;
+    }
+    .header .button-header button{
+        display: none;
+    }
+    .header #menu-nav{
+        display: none;
+    }
+    .header img{
+        max-width: 80%;
+    }
+    .header i{
+        color: #3A1403;
+        padding: 10px;
+        position: absolute;
+        top: 5%;
+        right: 3%;
+        cursor: pointer;
+    }
+    label{
+        display: inline-block;
+        padding: 10px;
+    }
+    #menu-nav{
+        position: absolute;
+        top: 0;
+        left: -10%;
+        transform: translateX(0);
+    }
+      #menu-nav:checked~nav{
+        display: block;
+      }
+    .banner{
+        width: 100%;
+        margin-top: 15%;
+    }
+    .banner .text-banner h1{
+        /* color: #3A1403; */
+        font-size: 1rem;
+    }
+     .banner .text-banner p{
+        font-size: 0.6rem;
+        text-align: left;
+     }
+     .menu{
+        display: grid;
+        grid-template-rows: 10vh 20vh 20vh;
+        /* gap: 2%; */
+        /* margin-left: -30%; */
+        width: 80%;
+        height: 150vh;
+        position: relative;
+     }
+     .menu .trie{
+        display: grid;
+        grid-template-columns: repeat(1,1fr);
+        /* margin-left: 10%; */
+        gap: 2%;
+     }
+    
+     .menu .trie h2{
+        font-size: 1em;
+        margin-left: -8%;
+     }
+     .menu .meun-trie-button{
+        display: flex;
+        gap: 2%;
+        padding: 2%;
+     }
+     .menu .sld .salad {
+        position: absolute;
+        margin: 5px;
+        top: 30vh;
+        width: 125%;
+        gap: 10px;
+        display: flex;
+        flex-direction: column;
+     }
+      .menu .sld .salad  img{
+        width: 70%;
+     }
+     .menu .sld .salad1 {
+        position: absolute;
+        margin: 5px;
+        top: 65vh;
+        width: 125%;
+        gap: 10px;
+        display: flex;
+        flex-direction: column;
+     }
+     .menu .sld .salad1 img{
+        width:  75%;
+     }
+     .menu .sld .Verifie{
+        margin-left: 35%;
+        width: 20%;
+     }
+      .footer .table .table-col{
+        grid-area: footer;
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        margin-left: -5%;
+        font-size: 0.4em;
+    }
+    .footer p{
+        margin-left: -30%;
+        }
+
+
+}

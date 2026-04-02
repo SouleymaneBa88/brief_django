@@ -1,0 +1,51 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+.banner{
+    height: 45vh;
+    background: url("/static/images/banner-caterers.jpg");
+     background-position: center;
+    background-size: cover;
+    background-blend-mode: multiply;
+    background-color: #9b4a24;
+}
+.banner .text-banner{
+    text-align: center;
+    color:#FFFFFF;
+    padding: 15px;
+}
+.banner .text-banner h2{
+    font-weight: bold;
+    font-size: 20px;
+}
+.rejoin{
+     height: 45vh;
+    background: url("/static/images/banner-head-accueil.jpg");
+     background-position: center;
+    background-size: cover;
+    background-blend-mode: multiply;
+    background-color: #9b4a24;
+}
+.text-rejoin{
+    text-align: center;
+    padding: 20px;
+}
+.text-rejoin form button{
+    padding: 10px;
+    font-size: 1.5rem;
+    border-radius: 10px white;
+    box-shadow: 2px 2px 4px;
+}
+.text-rejoin form button:hover{
+    transform: scale(1.1);
+}
+.menu .trie{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+    gap: 25px;
+}
