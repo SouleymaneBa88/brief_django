@@ -2,7 +2,8 @@ from django.shortcuts import render,get_object_or_404,redirect
 from .models import traiteurs
 from .forms import ContactForm
 from django.contrib import messages
-from django.contrib.auth.forms import UserCreationForm
+# from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required
 
 
 # Create your views here.
@@ -18,7 +19,7 @@ def detail_traiteur(request, id):
     }
 
     return render(request,'detail.html',context)
-
+@login_required(login_url='/connexion/')
 def Contact_view(request):
     message = None
     form= ContactForm(request.POST)
@@ -43,16 +44,7 @@ def Contact_view(request):
     }
     return render(request, 'add_traiteur.html/',context)
 
-# def SignupForm(request):
-#     if request.method == 'POST':
-#         form = UserCreationForm(request.POST)
-#         if form.is_valid():
-#             form.save()
-#             return redirect('login')
-#     else:
-#         form = UserCreationForm()
 
-#     return render(request, 'registration/signup.html', {'form': form})
 
 
 

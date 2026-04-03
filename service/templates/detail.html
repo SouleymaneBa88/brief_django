@@ -9,6 +9,13 @@ profil - traiteur
 {% endblock %}
 
 {% block content %}
+    <div class="container">
+<div class="banner" style="background-image: url('{{traiteur.image}}');">
+                <div class="banner-text">
+                    <h1>{{ traiteur.nomComplet }}</h1>
+                </div>
+            </div>
+
 <main>
         <section class="left">
             <div class="propos">
@@ -28,13 +35,8 @@ profil - traiteur
                 <section>
                 <ul>
                     <li><i class="fa-solid fa-check"></i>{{traiteur.description}}</li>
-                    {% comment %} <li><i class="fa-solid fa-check"></i>Cocktails</li> {% endcomment %}
                 </ul>
-{% comment %}                 
-                <ul>
-                    <li><i class="fa-solid fa-check"></i>Anniversaire</li>
-                    <li><i class="fa-solid fa-check"></i>cuisine sur mesure</li>
-                </ul> {% endcomment %}
+
                 </section>
             </div>
         </section>
@@ -57,4 +59,5 @@ profil - traiteur
             </div>
         </section>
     </main>
+    </div>
 {% endblock %}
